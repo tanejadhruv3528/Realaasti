@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Aasti × Digital Growth Strategy — Vizag 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --gold-dim: #8A6B2A;
+    --dark: #0D0D0D;
+    --dark-2: #141414;
+    --dark-3: #1C1C1C;
+    --dark-4: #242424;
+    --border: rgba(201,168,76,0.18);
+    --border-strong: rgba(201,168,76,0.4);
+    --text: #F0EDE6;
+    --text-muted: #9A9490;
+    --text-dim: #635F5A;
+    --accent-teal: #2DD4BF;
+    --accent-coral: #F87171;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-badge {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    border: 0.5px solid var(--border);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 0.5px solid var(--border-strong);
+    padding: 0.9rem 2.2rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+
+  .hero-cta:hover {
+    background: rgba(201,168,76,0.07);
+    border-color: var(--gold);
+  }
+
+  .hero-line {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.2s forwards;
+  }
+
+  .hero-line span {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .scroll-line {
+    width: 0.5px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollLine 2s ease-in-out 1.5s infinite;
+  }
+
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* DECORATIVE GRID LINES */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+    max-width: 60px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-width: 580px;
+    margin-bottom: 3rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 0.5px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 0 3rem;
+  }
+
+  /* ABOUT REAL AASTI */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    aspect-ratio: 1;
+    border: 0.5px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    padding: 2.5rem;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: radial-gradient(circle at 50% 50%, rgba(201,168,76,0.06), transparent 70%);
+  }
+
+  .about-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .about-number-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .about-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .about-step {
+    display: flex;
+    gap: 1.2rem;
+    padding: 1.2rem;
+    border: 0.5px solid var(--border);
+    background: var(--dark-2);
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--gold-dim);
+    line-height: 1;
+    min-width: 2rem;
+  }
+
+  .step-content h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.03em;
+  }
+
+  .step-content p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* PROPERTIES */
+  .properties-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .property-card {
+    background: var(--dark-2);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .property-card:hover { background: var(--dark-3); }
+
+  .property-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .property-card:hover::before { opacity: 1; }
+
+  .property-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    border: 0.5px solid var(--border);
+    padding: 0.25rem 0.6rem;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+  }
+
+  .property-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .property-dev {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+
+  .property-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .property-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.6rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.05);
+    font-size: 0.78rem;
+  }
+
+  .property-detail span:first-child { color: var(--text-dim); }
+  .property-detail span:last-child { color: var(--text); }
+
+  .property-angle {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    padding-top: 1rem;
+    border-top: 0.5px solid var(--border);
+    font-style: italic;
+  }
+
+  /* STRATEGY FUNNEL */
+  .funnel-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .funnel-stage {
+    background: var(--dark-2);
+    display: grid;
+    grid-template-columns: 180px 1fr 260px;
+    align-items: stretch;
+    min-height: 100px;
+  }
+
+  .funnel-phase {
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1.5px solid var(--border);
+    background: var(--dark-3);
+  }
+
+  .funnel-phase-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--gold-dim);
+    line-height: 1;
+  }
+
+  .funnel-phase-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+
+  .funnel-content {
+    padding: 1.8rem 2rem;
+    border-right: 0.5px solid var(--border);
+  }
+
+  .funnel-content h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+
+  .funnel-content p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .funnel-channels {
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .channel-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.75rem;
+    border: 0.5px solid var(--border);
+    color: var(--text-muted);
+    width: fit-content;
+    transition: all 0.2s;
+  }
+
+  .channel-pill.meta { border-color: rgba(24,119,242,0.4); color: #60A5FA; }
+  .channel-pill.google { border-color: rgba(234,179,8,0.4); color: #FCD34D; }
+  .channel-pill.youtube { border-color: rgba(239,68,68,0.4); color: #F87171; }
+  .channel-pill.pixel { border-color: rgba(45,212,191,0.4); color: #2DD4BF; }
+  .channel-pill.whatsapp { border-color: rgba(34,197,94,0.4); color: #4ADE80; }
+
+  .channel-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* BUDGET */
+  .budget-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+    margin-bottom: 1.5px;
+  }
+
+  .budget-card {
+    background: var(--dark-2);
+    padding: 2rem;
+  }
+
+  .budget-month {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+  }
+
+  .budget-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .budget-amount sup {
+    font-size: 1.2rem;
+    vertical-align: super;
+  }
+
+  .budget-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .budget-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .budget-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.05);
+  }
+
+  .budget-line span:first-child { color: var(--text-dim); }
+  .budget-line span:last-child { color: var(--text); }
+
+  .budget-note {
+    background: var(--dark-2);
+    padding: 1.5rem 2rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    border-left: 2px solid var(--gold-dim);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 119.5px;
+    top: 2rem;
+    bottom: -1px;
+    width: 0.5px;
+    background: var(--border);
+  }
+
+  .timeline-item:last-child::before { display: none; }
+
+  .timeline-period {
+    padding: 1.8rem 1.5rem 1.8rem 0;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    text-align: right;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 113px;
+    top: 1.95rem;
+    width: 12px;
+    height: 12px;
+    border: 0.5px solid var(--gold);
+    background: var(--dark);
+    transform: rotate(45deg);
+  }
+
+  .timeline-body {
+    padding: 1.8rem 0 1.8rem 2.5rem;
+    border-left: 0.5px solid var(--border);
+  }
+
+  .timeline-body h4 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+
+  .timeline-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .timeline-body ul li {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    line-height: 1.5;
+  }
+
+  .timeline-body ul li::before {
+    content: '—';
+    color: var(--gold-dim);
+    flex-shrink: 0;
+    margin-top: 0.05em;
+  }
+
+  /* KPI */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .kpi-card {
+    background: var(--dark-2);
+    padding: 1.8rem;
+  }
+
+  .kpi-icon {
+    font-size: 1.2rem;
+    color: var(--gold-dim);
+    margin-bottom: 1rem;
+  }
+
+  .kpi-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .kpi-metric {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .kpi-context {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* TARGETING */
+  .targeting-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .targeting-block {
+    padding: 2rem;
+    border: 0.5px solid var(--border);
+    background: var(--dark-2);
+  }
+
+  .targeting-block h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .targeting-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .targeting-list li {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    line-height: 1.5;
+  }
+
+  .targeting-list li::before {
+    content: '◆';
+    font-size: 0.4rem;
+    color: var(--gold-dim);
+    margin-top: 0.35em;
+    flex-shrink: 0;
+  }
+
+  /* WHY US */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .why-card {
+    padding: 2rem;
+    border: 0.5px solid var(--border);
+    background: var(--dark-2);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .why-card:hover { border-color: var(--border-strong); }
+
+  .why-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: rgba(201,168,76,0.08);
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .why-card h4 {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  .why-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align: center;
+    padding: 8rem 2rem;
+    position: relative;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.05), transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-title em { font-style: italic; color: var(--gold); }
+
+  .cta-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dark);
+    background: var(--gold);
+    border: none;
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-secondary {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: transparent;
+    border: 0.5px solid var(--border-strong);
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(201,168,76,0.07);
+    border-color: var(--gold);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-note {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    .about-grid, .targeting-grid { grid-template-columns: 1fr; }
+    .properties-grid, .budget-grid, .kpi-grid { grid-template-columns: 1fr; }
+    .funnel-stage { grid-template-columns: 1fr; }
+    .funnel-phase { border-right: none; border-bottom: 0.5px solid var(--border); }
+    .funnel-content { border-right: none; border-bottom: 0.5px solid var(--border); }
+    .why-grid { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.5rem; }
+    .container { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Real Aasti</div>
+  <ul class="nav-links">
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#budget">Budget</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#kpis">KPIs</a></li>
+  </ul>
+  <span class="nav-badge">Vizag 2025</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Digital Marketing Strategy — Visakhapatnam</p>
+  <h1 class="hero-title">Own the <em>Gold Coast</em><br>of Vizag Real Estate</h1>
+  <p class="hero-sub">A full-funnel digital growth strategy across Meta, Google & YouTube — built to drive qualified leads and fill your pipeline for three landmark Visakhapatnam properties.</p>
+  <a href="#properties" class="hero-cta">Explore the Strategy →</a>
+  <div class="hero-line">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT REAL AASTI -->
+<section id="about">
+  <div class="container">
+    <p class="section-label reveal">About Real Aasti</p>
+    <h2 class="section-title reveal">A <em>smarter</em> way to<br>own premium property</h2>
+    <div class="about-grid reveal">
+      <div class="about-visual">
+        <div class="about-number">∞</div>
+        <div class="about-number-label">Group Power<br>Individual Ownership</div>
+      </div>
+      <div class="about-steps">
+        <div class="about-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Real Aasti forms a buyer group</h4>
+            <p>Multiple serious buyers are pooled together into one coordinated group — making it easier to negotiate and secure premium property collectively.</p>
+          </div>
+        </div>
+        <div class="about-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>Each member buys their own unit</h4>
+            <p>This isn't fractional ownership — each buyer owns their apartment outright. The group model simply lowers barriers and unlocks better terms.</p>
+          </div>
+        </div>
+        <div class="about-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>Premium access, real affordability</h4>
+            <p>Luxury properties like City of Gold and Golden Valley become accessible to buyers who want individual ownership without individual-buyer friction.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROPERTIES -->
+<section id="properties">
+  <div class="container">
+    <p class="section-label reveal">The Portfolio</p>
+    <h2 class="section-title reveal">Three properties.<br><em>One cohesive</em> strategy.</h2>
+    <p class="section-desc reveal">Each property sits on Vizag's fastest-growing IT corridor — Madhurawada — at different price points and buyer profiles. Our strategy treats them as one portfolio while giving each its own voice.</p>
+  </div>
+  <div class="container reveal">
+    <div class="properties-grid">
+      <div class="property-card">
+        <span class="property-tag">Luxury Villas</span>
+        <h3 class="property-name">Iconica City<br>of Gold</h3>
+        <p class="property-dev">Iconica City LLP · Madhurawada</p>
+        <div class="property-details">
+          <div class="property-detail">
+            <span>Config</span>
+            <span>4 & 5 BHK Villas</span>
+          </div>
+          <div class="property-detail">
+            <span>Location</span>
+            <span>Hillside, Madhurawada</span>
+          </div>
+          <div class="property-detail">
+            <span>Possession</span>
+            <span>Mar 2030</span>
+          </div>
+          <div class="property-detail">
+            <span>RERA</span>
+            <span>P03280034722</span>
+          </div>
+        </div>
+        <p class="property-angle">"Perched on the hillsides — panoramic views, double-height ceilings, world-class privacy."</p>
+      </div>
+
+      <div class="property-card">
+        <span class="property-tag">Premium Apartments</span>
+        <h3 class="property-name">Chalamaji<br>Signature</h3>
+        <p class="property-dev">Premium Residential · Vizag</p>
+        <div class="property-details">
+          <div class="property-detail">
+            <span>Segment</span>
+            <span>Premium Residential</span>
+          </div>
+          <div class="property-detail">
+            <span>Market</span>
+            <span>Visakhapatnam</span>
+          </div>
+          <div class="property-detail">
+            <span>Angle</span>
+            <span>Signature living</span>
+          </div>
+          <div class="property-detail">
+            <span>Target</span>
+            <span>Upgraders & investors</span>
+          </div>
+        </div>
+        <p class="property-angle">"Built for those who recognise quality — Signature isn't just a name, it's a standard."</p>
+      </div>
+
+      <div class="property-card">
+        <span class="property-tag">Gated Community</span>
+        <h3 class="property-name">Northstar<br>Golden Valley</h3>
+        <p class="property-dev">Northstar Homes · Madhurawada</p>
+        <div class="property-details">
+          <div class="property-detail">
+            <span>Config</span>
+            <span>3 BHK Luxury Flats</span>
+          </div>
+          <div class="property-detail">
+            <span>Area</span>
+            <span>5.64 acres, 3 towers</span>
+          </div>
+          <div class="property-detail">
+            <span>Size</span>
+            <span>1540–2240 sq ft</span>
+          </div>
+          <div class="property-detail">
+            <span>RERA</span>
+            <span>AP Registered</span>
+          </div>
+        </div>
+        <p class="property-angle">"Scale, finish quality, and location all in one — IT corridor living without compromise."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FULL FUNNEL STRATEGY -->
+<section id="strategy">
+  <div class="container">
+    <p class="section-label reveal">The Plan</p>
+    <h2 class="section-title reveal">Full-Funnel Strategy —<br><em>Awareness to Acquisition</em></h2>
+    <p class="section-desc reveal">A structured three-phase funnel where each stage feeds the next. We build reach first, then convert it — not the other way around.</p>
+  </div>
+  <div class="container reveal">
+    <div class="funnel-wrapper">
+
+      <div class="funnel-stage">
+        <div class="funnel-phase">
+          <div class="funnel-phase-num">01</div>
+          <div class="funnel-phase-label">Awareness</div>
+        </div>
+        <div class="funnel-content">
+          <h3>Build reach & plant intent</h3>
+          <p>We flood the Vizag market with property awareness. Meta & Google campaigns optimised for Landing Page Views reach homebuyers, investors, and NRIs in the awareness window. YouTube non-skippable and Shorts bumper ads deliver visual impact — luxury property is sold on emotion first.</p>
+        </div>
+        <div class="funnel-channels">
+          <span class="channel-pill meta"><span class="channel-dot"></span> Meta — LPV Campaigns</span>
+          <span class="channel-pill google"><span class="channel-dot"></span> Google Display & Search</span>
+          <span class="channel-pill youtube"><span class="channel-dot"></span> YouTube In-Stream & Shorts</span>
+        </div>
+      </div>
+
+      <div class="funnel-stage">
+        <div class="funnel-phase">
+          <div class="funnel-phase-num">02</div>
+          <div class="funnel-phase-label">Consideration</div>
+        </div>
+        <div class="funnel-content">
+          <h3>Pixel fires — retargeting begins</h3>
+          <p>Once the Meta Pixel and Google Tag accumulate enough data from landing page traffic, we activate retargeting audiences. People who visited but didn't convert now see engagement ads with social proof, floor plans, and offers. Lookalike audiences are built from warm traffic to expand reach efficiently.</p>
+        </div>
+        <div class="funnel-channels">
+          <span class="channel-pill pixel"><span class="channel-dot"></span> Meta Pixel Retargeting</span>
+          <span class="channel-pill google"><span class="channel-dot"></span> Google Remarketing Lists</span>
+          <span class="channel-pill meta"><span class="channel-dot"></span> Meta Engagement Campaigns</span>
+        </div>
+      </div>
+
+      <div class="funnel-stage">
+        <div class="funnel-phase">
+          <div class="funnel-phase-num">03</div>
+          <div class="funnel-phase-label">Conversion</div>
+        </div>
+        <div class="funnel-content">
+          <h3>Lead generation at scale</h3>
+          <p>Meta Lead Gen forms capture high-intent users without friction. Parallel detailed-targeting adsets on Meta run to cold audiences with strong USPs — budget filter, location, life event targeting. Google Search captures bottom-funnel buyers actively searching for property. Each lead is followed up via WhatsApp within minutes.</p>
+        </div>
+        <div class="funnel-channels">
+          <span class="channel-pill meta"><span class="channel-dot"></span> Meta Lead Gen Forms</span>
+          <span class="channel-pill google"><span class="channel-dot"></span> Google Search — Keywords</span>
+          <span class="channel-pill whatsapp"><span class="channel-dot"></span> WhatsApp Follow-up</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AUDIENCE TARGETING -->
+<section id="targeting">
+  <div class="container">
+    <p class="section-label reveal">Audience Strategy</p>
+    <h2 class="section-title reveal">The right people.<br><em>At the right moment.</em></h2>
+    <p class="section-desc reveal">Two parallel audience tracks running simultaneously — cold detailed targeting for reach, and warm retargeting for conversion.</p>
+    <div class="targeting-grid reveal">
+      <div class="targeting-block">
+        <h4>Cold Audiences — Detailed Targeting</h4>
+        <ul class="targeting-list">
+          <li>Vizag, Hyderabad & NRI location targeting (UAE, US, UK, Singapore)</li>
+          <li>Income: Affluent Households, Luxury Goods Interest</li>
+          <li>Life events: Recently Married, Expecting New Baby, New Job</li>
+          <li>Interests: Real Estate, Home Improvement, Investment & Finance</li>
+          <li>Job titles: IT professionals, Business Owners, Government Officers</li>
+          <li>Behaviours: Frequent International Travellers, Online Purchasers</li>
+          <li>Multiple adsets per property for A/B creative + audience testing</li>
+        </ul>
+      </div>
+      <div class="targeting-block">
+        <h4>Warm Audiences — Retargeting & Lookalikes</h4>
+        <ul class="targeting-list">
+          <li>Website visitors (landing page) via Meta Pixel — last 30/60/90 days</li>
+          <li>Google Remarketing lists from landing page visits</li>
+          <li>Video view audiences from YouTube — 50% and 75% viewers</li>
+          <li>Meta engagement audiences — people who interacted with ads</li>
+          <li>1% Lookalike audiences built from lead form submissions</li>
+          <li>2–5% Lookalikes from landing page visitors for scaled reach</li>
+          <li>Feedback loop: qualify cold leads to improve machine learning</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BUDGET -->
+<section id="budget">
+  <div class="container">
+    <p class="section-label reveal">Investment Plan</p>
+    <h2 class="section-title reveal">Budget structured<br><em>for performance.</em></h2>
+    <p class="section-desc reveal">Month 1 is your foundation. Lower spend on purpose — we're building data, testing creatives, and training the algorithm before scaling.</p>
+  </div>
+  <div class="container reveal">
+    <div class="budget-grid">
+      <div class="budget-card">
+        <div class="budget-month">Month 1 — Foundation</div>
+        <div class="budget-amount"><sup>₹</sup>50K</div>
+        <div class="budget-label">Per project / per month</div>
+        <div class="budget-breakdown">
+          <div class="budget-line"><span>Meta Ads (LPV + Lead Gen)</span><span>₹22,000</span></div>
+          <div class="budget-line"><span>Google Search + Display</span><span>₹16,000</span></div>
+          <div class="budget-line"><span>YouTube Ads</span><span>₹8,000</span></div>
+          <div class="budget-line"><span>Creative Testing Reserve</span><span>₹4,000</span></div>
+        </div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-month">Month 2–3 — Scale</div>
+        <div class="budget-amount"><sup>₹</sup>70K</div>
+        <div class="budget-label">Per project / per month</div>
+        <div class="budget-breakdown">
+          <div class="budget-line"><span>Meta Ads (Full Funnel)</span><span>₹30,000</span></div>
+          <div class="budget-line"><span>Google Search + Display</span><span>₹22,000</span></div>
+          <div class="budget-line"><span>YouTube Ads</span><span>₹12,000</span></div>
+          <div class="budget-line"><span>Retargeting Reserve</span><span>₹6,000</span></div>
+        </div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-month">Month 4+ — Optimise</div>
+        <div class="budget-amount"><sup>₹</sup>75K</div>
+        <div class="budget-label">Per project / per month</div>
+        <div class="budget-breakdown">
+          <div class="budget-line"><span>Meta Ads (Winners scaled)</span><span>₹32,000</span></div>
+          <div class="budget-line"><span>Google — Premium keywords</span><span>₹24,000</span></div>
+          <div class="budget-line"><span>YouTube Ads</span><span>₹12,000</span></div>
+          <div class="budget-line"><span>Lookalike + Retargeting</span><span>₹7,000</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="budget-note">
+      <strong style="color: var(--gold-dim);">Why Month 1 is intentionally lower:</strong> Ad accounts need 2–4 weeks to exit the learning phase. The first month is about signal gathering — which creatives resonate, which audiences convert, which platforms deliver the best CPL for each property. Once the algorithm knows your ideal buyer, every rupee works harder. Results will be present from week one but volume scales as the account matures.
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="container">
+    <p class="section-label reveal">Execution Roadmap</p>
+    <h2 class="section-title reveal">Month by month.<br><em>Every step planned.</em></h2>
+  </div>
+  <div class="container reveal">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-period">Week 1–2</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <h4>Setup & Foundation</h4>
+          <ul>
+            <li>Meta Business Manager setup — Ad Account, Pixel, CAPI integration</li>
+            <li>Google Ads account setup — Conversion tracking, GA4 linked</li>
+            <li>3 dedicated landing pages created (one per property) with lead form</li>
+            <li>WhatsApp Business API configured for instant lead follow-up</li>
+            <li>Creative brief finalised — videos, static, carousel for each property</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Week 3–4</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <h4>Launch — Awareness Phase</h4>
+          <ul>
+            <li>Meta LPV campaigns live — 3+ adsets per property, varied audiences</li>
+            <li>Google Display campaigns launched — visual inventory, brand recall</li>
+            <li>YouTube non-skippable 15s and bumper 6s ads running</li>
+            <li>Keyword competition analysis done — premium vs. broad bid strategy</li>
+            <li>Pixel begins accumulating data for retargeting audiences</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Month 2</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <h4>Scale — Retargeting & Lead Gen</h4>
+          <ul>
+            <li>Meta Lead Gen campaigns activated — retargeting warm website visitors</li>
+            <li>Google Search campaigns launched — bottom-funnel, high-intent keywords</li>
+            <li>Detailed targeting adsets running for cold audiences on Meta</li>
+            <li>Lookalike audiences built from first batch of leads</li>
+            <li>Cold lead quality feedback provided to Meta for optimisation</li>
+            <li>Budget increased to ₹70K as winning creatives and audiences confirmed</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Month 3–4</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-body">
+          <h4>Optimise — Lower CPL, Higher Volume</h4>
+          <ul>
+            <li>Pause underperforming adsets — double down on winners</li>
+            <li>Expand to 2–5% lookalike audiences for scale</li>
+            <li>Google Smart Bidding transitions to Target CPA once data is sufficient</li>
+            <li>Full retargeting stack running across Meta + Google + YouTube</li>
+            <li>Monthly performance reports with CPL, CTR, form fill rate per property</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- KPIs -->
+<section id="kpis">
+  <div class="container">
+    <p class="section-label reveal">Success Metrics</p>
+    <h2 class="section-title reveal">What we measure.<br><em>What matters.</em></h2>
+    <p class="section-desc reveal">Target benchmarks for Month 3 onwards, once the funnel is optimised and the ad account is out of the learning phase.</p>
+  </div>
+  <div class="container reveal">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon">◈</div>
+        <div class="kpi-value">₹400–800</div>
+        <div class="kpi-metric">Target CPL</div>
+        <div class="kpi-context">Cost per qualified lead across Meta Lead Gen + Google Search</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">◈</div>
+        <div class="kpi-value">3–5%</div>
+        <div class="kpi-metric">Landing Page CTR</div>
+        <div class="kpi-context">Click-through rate from ad to property landing page</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">◈</div>
+        <div class="kpi-value">8–12%</div>
+        <div class="kpi-metric">Form Fill Rate</div>
+        <div class="kpi-context">Visitors who land on page and submit their inquiry</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">◈</div>
+        <div class="kpi-value">60–90</div>
+        <div class="kpi-metric">Leads / Month</div>
+        <div class="kpi-context">Qualified leads per project at optimised spend of ₹70–75K</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY THIS STRATEGY -->
+<section id="why">
+  <div class="container">
+    <p class="section-label reveal">Our Approach</p>
+    <h2 class="section-title reveal">Why this strategy<br><em>works for Vizag.</em></h2>
+  </div>
+  <div class="container reveal">
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <h4>Madhurawada is hot right now</h4>
+        <p>All three properties sit in Vizag's IT corridor — the fastest appreciating micromarket in the city. Buyer intent is high and supply is competitive. Speed-to-awareness is critical.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <h4>Real Aasti's model is the creative hook</h4>
+        <p>Group buying is a unique story — "Own a ₹1.5Cr flat with a group that gets you better terms" is a stronger ad hook than any property feature. This is your competitive edge on Meta.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <h4>Full funnel = compounding results</h4>
+        <p>Awareness campaigns today build the retargeting pool for next month. Every rupee spent in month 1 makes month 2 more efficient. The funnel compounds — it's not a campaign, it's a system.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">04</div>
+        <h4>NRI segment is untapped gold</h4>
+        <p>Telugu NRIs in the US, UAE, UK, Singapore are a high-intent buyer segment for Vizag property. A dedicated NRI adset running parallel to domestic campaigns adds significant pipeline with minimal extra cost.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">05</div>
+        <h4>YouTube builds authority, not just reach</h4>
+        <p>Luxury real estate buyers research extensively. A 30-second walkthrough video on YouTube creates a visual memory that no static ad can match. It primes them for your Meta retargeting ads.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">06</div>
+        <h4>WhatsApp closes the loop instantly</h4>
+        <p>Lead forms without follow-up are wasted spend. A sub-5-minute WhatsApp response to every form submission converts 3× better than calling the next day. Speed is your biggest CPL reducer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="section-label reveal" style="justify-content: center;">Next Steps</p>
+  <h2 class="cta-title reveal">Ready to fill your<br><em>pipeline in Vizag?</em></h2>
+  <p class="cta-desc reveal">We're ready to start from Week 1. Pixel setup, landing pages, creatives, and campaigns — all in motion within the first two weeks.</p>
+  <div class="cta-buttons reveal">
+    <a href="#" class="btn-primary">Let's Get Started</a>
+    <a href="#strategy" class="btn-secondary">Review Strategy Again</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Real Aasti × Digital Strategy 2025</div>
+  <div class="footer-note">Confidential · Vizag Property Campaign Proposal</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
